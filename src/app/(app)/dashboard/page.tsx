@@ -63,7 +63,9 @@ export default function DashboardPage() {
                 href={siteConfig.links.workflow}
                 target="_blank"
                 rel="noreferrer"
-                className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "sm" }),
+                )}
               >
                 Review the workflow
               </Link>

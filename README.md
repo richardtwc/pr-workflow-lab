@@ -2,7 +2,7 @@
 
 A small but modern fullstack project and task board for practising **feature branches, pull-request reviews, CI checks, and manual merges**.
 
-> **Status: Phase 1 — web scaffold in place.** The Next.js, TypeScript, and Tailwind shell is ready. Data, auth, projects, tasks, and end-to-end tests land in the next waves described in [`docs/workflow.md`](docs/workflow.md).
+> **Status: Phase 1 — scaffold and quality tooling in place.** The Next.js, TypeScript, and Tailwind shell is ready, and the local lint, format, unit-test, and Playwright gates are wired up. Data, auth, projects, and tasks land in the next waves described in [`docs/workflow.md`](docs/workflow.md).
 
 ## Why this project exists
 
@@ -35,22 +35,22 @@ TaskFlow is intentionally small enough to understand in one sitting, but it exer
 
 ## Stack
 
-| Area | Choice |
-|---|---|
-| Framework | Next.js App Router |
-| Language | TypeScript, strict mode |
-| Styling | Tailwind CSS |
-| Validation | Zod |
-| Client state | Zustand |
-| Database | PostgreSQL |
-| ORM | Prisma |
-| Auth | Clerk |
+| Area                 | Choice                         |
+| -------------------- | ------------------------------ |
+| Framework            | Next.js App Router             |
+| Language             | TypeScript, strict mode        |
+| Styling              | Tailwind CSS                   |
+| Validation           | Zod                            |
+| Client state         | Zustand                        |
+| Database             | PostgreSQL                     |
+| ORM                  | Prisma                         |
+| Auth                 | Clerk                          |
 | Unit/component tests | Vitest + React Testing Library |
-| E2E tests | Playwright |
-| Linting | ESLint |
-| Formatting | Prettier |
-| CI/CD | GitHub Actions |
-| Container registry | GHCR |
+| E2E tests            | Playwright                     |
+| Linting              | ESLint                         |
+| Formatting           | Prettier                       |
+| CI/CD                | GitHub Actions                 |
+| Container registry   | GHCR                           |
 
 Versions are pinned in `pnpm-lock.yaml` when the scaffold lands.
 
@@ -110,20 +110,20 @@ Open <http://localhost:3000>.
 
 Copy `.env.example` to `.env.local` and fill in the Clerk values. Never commit `.env.local`.
 
-| Variable | Purpose |
-|---|---|
-| `DATABASE_URL` | PostgreSQL connection string |
-| `NEXT_PUBLIC_APP_URL` | Public application URL |
-| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Clerk publishable key |
-| `CLERK_SECRET_KEY` | Clerk secret key, server-only |
-| `NEXT_PUBLIC_CLERK_SIGN_IN_URL` | Clerk sign-in route |
-| `NEXT_PUBLIC_CLERK_SIGN_UP_URL` | Clerk sign-up route |
-| `NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL` | Post-sign-in redirect |
-| `NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL` | Post-sign-up redirect |
-| `E2E_CLERK_USER_EMAIL` | Playwright test-user email |
-| `E2E_CLERK_USER_PASSWORD` | Playwright test-user password |
-| `PLAYWRIGHT_BASE_URL` | Playwright base URL |
-| `SEED_CLERK_USER_ID` | Optional Clerk user id for local seed data |
+| Variable                              | Purpose                                    |
+| ------------------------------------- | ------------------------------------------ |
+| `DATABASE_URL`                        | PostgreSQL connection string               |
+| `NEXT_PUBLIC_APP_URL`                 | Public application URL                     |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`   | Clerk publishable key                      |
+| `CLERK_SECRET_KEY`                    | Clerk secret key, server-only              |
+| `NEXT_PUBLIC_CLERK_SIGN_IN_URL`       | Clerk sign-in route                        |
+| `NEXT_PUBLIC_CLERK_SIGN_UP_URL`       | Clerk sign-up route                        |
+| `NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL` | Post-sign-in redirect                      |
+| `NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL` | Post-sign-up redirect                      |
+| `E2E_CLERK_USER_EMAIL`                | Playwright test-user email                 |
+| `E2E_CLERK_USER_PASSWORD`             | Playwright test-user password              |
+| `PLAYWRIGHT_BASE_URL`                 | Playwright base URL                        |
+| `SEED_CLERK_USER_ID`                  | Optional Clerk user id for local seed data |
 
 ### Clerk setup
 
@@ -140,31 +140,38 @@ Do not put secrets in the repository, an issue, a PR description, or chat.
 
 ## Scripts
 
-These scripts are introduced by the scaffold and tooling PRs.
+These scripts are available as the scaffold and tooling PRs land. Database scripts are added in S2.
 
-| Command | Purpose |
-|---|---|
-| `pnpm dev` | Start the development server |
-| `pnpm build` | Production build |
-| `pnpm start` | Start the production server |
-| `pnpm lint` | Run ESLint |
-| `pnpm lint:fix` | Fix ESLint issues |
-| `pnpm format` | Format with Prettier |
-| `pnpm format:check` | Check formatting |
-| `pnpm typecheck` | Run TypeScript without emitting |
-| `pnpm test` | Run unit/component tests |
-| `pnpm test:watch` | Run unit/component tests in watch mode |
-| `pnpm test:e2e` | Run Playwright |
-| `pnpm verify` | Format check + lint + typecheck + unit tests + build |
-| `pnpm db:generate` | Generate Prisma Client |
-| `pnpm db:migrate` | Create/apply a development migration |
-| `pnpm db:seed` | Seed local data |
-| `pnpm db:studio` | Open Prisma Studio |
+| Command             | Purpose                                              |
+| ------------------- | ---------------------------------------------------- |
+| `pnpm dev`          | Start the development server                         |
+| `pnpm build`        | Production build                                     |
+| `pnpm start`        | Start the production server                          |
+| `pnpm lint`         | Run ESLint                                           |
+| `pnpm lint:fix`     | Fix ESLint issues                                    |
+| `pnpm format`       | Format with Prettier                                 |
+| `pnpm format:check` | Check formatting                                     |
+| `pnpm typecheck`    | Run TypeScript without emitting                      |
+| `pnpm test`         | Run unit/component tests                             |
+| `pnpm test:watch`   | Run unit/component tests in watch mode               |
+| `pnpm test:e2e`     | Run Playwright                                       |
+| `pnpm test:e2e:ui`  | Open the Playwright UI                               |
+| `pnpm verify`       | Format check + lint + typecheck + unit tests + build |
+| `pnpm db:generate`  | Generate Prisma Client                               |
+| `pnpm db:migrate`   | Create/apply a development migration                 |
+| `pnpm db:seed`      | Seed local data                                      |
+| `pnpm db:studio`    | Open Prisma Studio                                   |
 
 ## Testing
 
-- **Unit/component:** Vitest + React Testing Library. Cover schemas, stores, and important UI states.
-- **E2E:** Playwright. Cover the public page, auth redirects, and an authenticated project/task flow using the Clerk test user.
+Install the Chromium browser once:
+
+```bash
+pnpm exec playwright install chromium
+```
+
+- **Unit/component:** Vitest + React Testing Library. Cover schemas, stores, and important UI states. Run with `pnpm test`.
+- **E2E:** Playwright. Cover the public page, auth redirects, and an authenticated project/task flow using the Clerk test user. Run with `pnpm test:e2e`.
 - **CI:** quality checks run on every PR; E2E runs with a Postgres service container and Clerk secrets.
 
 ## CI/CD
@@ -213,12 +220,12 @@ Agents never merge. See [`AGENTS.md`](AGENTS.md) and [`docs/workflow.md`](docs/w
 
 ## Roadmap
 
-| Wave | PRs | Outcome |
-|---|---|---|
-| 0 | S1 | Team conventions and documentation |
-| 1 | R1–R3, S2–S3 | Scaffold, tooling, CI, database, auth |
-| 2 | R4–R5, S4–S8 | Projects, tasks, landing, auth pages |
-| 3 | R6–R8 | Playwright E2E, CI hardening, GHCR CD |
+| Wave | PRs          | Outcome                               |
+| ---- | ------------ | ------------------------------------- |
+| 0    | S1           | Team conventions and documentation    |
+| 1    | R1–R3, S2–S3 | Scaffold, tooling, CI, database, auth |
+| 2    | R4–R5, S4–S8 | Projects, tasks, landing, auth pages  |
+| 3    | R6–R8        | Playwright E2E, CI hardening, GHCR CD |
 
 The detailed 16-PR split is in [`docs/workflow.md`](docs/workflow.md).
 

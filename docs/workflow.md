@@ -4,10 +4,10 @@ This document is the operational guide for the `richardtwc` + `sjtwc` workflow. 
 
 ## Accounts
 
-| Account | Role | Commit name | Commit email |
-|---|---|---|---|
-| `richardtwc` | Maintainer, repository owner, infrastructure | `richardtwc` | `87139718+richardtwc@users.noreply.github.com` |
-| `sjtwc` | Contributor, feature development | `Richard Tsang` | `126203164+sjtwc@users.noreply.github.com` |
+| Account      | Role                                         | Commit name     | Commit email                                   |
+| ------------ | -------------------------------------------- | --------------- | ---------------------------------------------- |
+| `richardtwc` | Maintainer, repository owner, infrastructure | `richardtwc`    | `87139718+richardtwc@users.noreply.github.com` |
+| `sjtwc`      | Contributor, feature development             | `Richard Tsang` | `126203164+sjtwc@users.noreply.github.com`     |
 
 The reviewer is always the account that did **not** open the PR.
 
@@ -65,24 +65,24 @@ The commands prompt for the value. Do not pass secrets on the command line, and 
 Every `S*` PR is authored by `sjtwc` and reviewed by `richardtwc`.  
 Every `R*` PR is authored by `richardtwc` and reviewed by `sjtwc`.
 
-| Wave | ID | Author | Branch | Delivers | Depends on |
-|---|---|---|---|---|---|
-| 0 | S1 | sjtwc | `docs/team-conventions` | Docs, templates, `.gitignore`, `.env.example`, CODEOWNERS, this workflow | — |
-| 1 | R1 | richardtwc | `chore/scaffold-web` | Next.js + TS + Tailwind, app shell, UI primitives | S1 |
-| 1 | R2 | richardtwc | `chore/tooling-tests` | ESLint, Prettier, Vitest/RTL, Playwright config, scripts, smoke tests | R1 |
-| 1 | R3 | richardtwc | `chore/ci-quality` | CI quality workflow, pnpm caching, env placeholders | R2 |
-| 1 | S2 | sjtwc | `feat/data-prisma` | Prisma schema/migration, Docker Postgres, seed, DB scripts | R1 |
-| 1 | S3 | sjtwc | `feat/auth-clerk` | Clerk provider/middleware, env validation, auth helpers, user sync | S2 |
-| 2 | R4 | richardtwc | `feat/projects-data` | Project Zod schemas, Prisma service, API routes, unit tests | S3 |
-| 2 | S4 | sjtwc | `feat/tasks-data` | Task Zod schemas, Prisma service, API routes, unit tests | S3 |
-| 2 | R5 | richardtwc | `feat/projects-ui` | Dashboard project CRUD, detail shell, RTL tests — **paired with sjtwc** | R4 |
-| 2 | S5 | sjtwc | `feat/tasks-store` | Zustand store, optimistic update/rollback, unit tests | S4 |
-| 2 | S6 | sjtwc | `feat/tasks-ui` | Task board, forms, filters, RTL tests | R5, S5 |
-| 2 | S7 | sjtwc | `feat/landing-page` | Marketing landing page, nav CTA, accessibility pass | R2 |
-| 2 | S8 | sjtwc | `feat/auth-pages` | Sign-in/up pages, Clerk appearance, redirect tests | S3 |
-| 3 | R6 | richardtwc | `test/e2e-infra` | Playwright fixtures, Clerk test auth, public + redirect E2E | S8, R5 |
-| 3 | R7 | richardtwc | `test/e2e-crud` | Authenticated project/task E2E, CI E2E job | R6, S6 |
-| 3 | R8 | richardtwc | `chore/cd-ghcr` | Dockerfile, standalone build, GHCR workflow, release docs | R3, R7 |
+| Wave | ID  | Author     | Branch                  | Delivers                                                                 | Depends on |
+| ---- | --- | ---------- | ----------------------- | ------------------------------------------------------------------------ | ---------- |
+| 0    | S1  | sjtwc      | `docs/team-conventions` | Docs, templates, `.gitignore`, `.env.example`, CODEOWNERS, this workflow | —          |
+| 1    | R1  | richardtwc | `chore/scaffold-web`    | Next.js + TS + Tailwind, app shell, UI primitives                        | S1         |
+| 1    | R2  | richardtwc | `chore/tooling-tests`   | ESLint, Prettier, Vitest/RTL, Playwright config, scripts, smoke tests    | R1         |
+| 1    | R3  | richardtwc | `chore/ci-quality`      | CI quality workflow, pnpm caching, env placeholders                      | R2         |
+| 1    | S2  | sjtwc      | `feat/data-prisma`      | Prisma schema/migration, Docker Postgres, seed, DB scripts               | R1         |
+| 1    | S3  | sjtwc      | `feat/auth-clerk`       | Clerk provider/middleware, env validation, auth helpers, user sync       | S2         |
+| 2    | R4  | richardtwc | `feat/projects-data`    | Project Zod schemas, Prisma service, API routes, unit tests              | S3         |
+| 2    | S4  | sjtwc      | `feat/tasks-data`       | Task Zod schemas, Prisma service, API routes, unit tests                 | S3         |
+| 2    | R5  | richardtwc | `feat/projects-ui`      | Dashboard project CRUD, detail shell, RTL tests — **paired with sjtwc**  | R4         |
+| 2    | S5  | sjtwc      | `feat/tasks-store`      | Zustand store, optimistic update/rollback, unit tests                    | S4         |
+| 2    | S6  | sjtwc      | `feat/tasks-ui`         | Task board, forms, filters, RTL tests                                    | R5, S5     |
+| 2    | S7  | sjtwc      | `feat/landing-page`     | Marketing landing page, nav CTA, accessibility pass                      | R2         |
+| 2    | S8  | sjtwc      | `feat/auth-pages`       | Sign-in/up pages, Clerk appearance, redirect tests                       | S3         |
+| 3    | R6  | richardtwc | `test/e2e-infra`        | Playwright fixtures, Clerk test auth, public + redirect E2E              | S8, R5     |
+| 3    | R7  | richardtwc | `test/e2e-crud`         | Authenticated project/task E2E, CI E2E job                               | R6, S6     |
+| 3    | R8  | richardtwc | `chore/cd-ghcr`         | Dockerfile, standalone build, GHCR workflow, release docs                | R3, R7     |
 
 ### Merge order
 
@@ -124,6 +124,7 @@ pnpm verify
 If the E2E suite is relevant:
 
 ```bash
+pnpm exec playwright install chromium
 pnpm test:e2e
 ```
 
