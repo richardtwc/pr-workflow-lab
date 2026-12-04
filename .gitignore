@@ -1,0 +1,69 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.yarn/
+.pnp.*
+.pnp.js
+
+# Next.js
+.next/
+out/
+build/
+dist/
+.turbo/
+next-env.d.ts
+
+# Production
+.vercel/
+
+# Testing
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+*.lcov
+
+# Prisma
+prisma/*.db
+prisma/*.db-journal
+prisma/dev.db
+prisma/test.db
+
+# Environment
+.env
+.env.*
+!.env.example
+*.local
+
+# Clerk
+.clerk/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs/
+*.pid
+*.seed
+
+# TypeScript
+*.tsbuildinfo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+.history/
+*.swp
+*.swo
+
+# Misc
+*.pem
+.tmp/

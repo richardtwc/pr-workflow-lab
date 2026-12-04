@@ -1,2 +1,222 @@
-# pr-workflow-lab
-TaskFlow — a fullstack Next.js sample for practicing feature branches, PR reviews, and manual merges
+# TaskFlow
+
+A small but modern fullstack project and task board for practising **feature branches, pull-request reviews, CI checks, and manual merges**.
+
+> **Status: Phase 0 — team conventions.** This repository currently contains the collaboration setup. The application scaffold lands in PR R1, followed by the data, auth, project, task, and testing PRs described in [`docs/workflow.md`](docs/workflow.md).
+
+## Why this project exists
+
+TaskFlow is intentionally small enough to understand in one sitting, but it exercises the parts of a real fullstack workflow:
+
+- authenticated users
+- owned resources
+- validation at every boundary
+- database migrations
+- optimistic client updates
+- unit, component, and end-to-end tests
+- a CI pipeline that gates merges
+- a container build and registry push
+- a two-account PR review loop with manual merges
+
+## Planned features
+
+- Public marketing landing page
+- Clerk sign-in and sign-up
+- Protected dashboard
+- Create, rename, and delete projects
+- Project task board with `TODO`, `IN_PROGRESS`, and `DONE` columns
+- Create, edit, move, and delete tasks
+- Priority and due-date fields
+- Search and status filters
+- Optimistic task movement with rollback on failure
+- Seed data for local development
+- Health endpoint
+- Responsive, accessible Tailwind UI
+
+## Stack
+
+| Area | Choice |
+|---|---|
+| Framework | Next.js App Router |
+| Language | TypeScript, strict mode |
+| Styling | Tailwind CSS |
+| Validation | Zod |
+| Client state | Zustand |
+| Database | PostgreSQL |
+| ORM | Prisma |
+| Auth | Clerk |
+| Unit/component tests | Vitest + React Testing Library |
+| E2E tests | Playwright |
+| Linting | ESLint |
+| Formatting | Prettier |
+| CI/CD | GitHub Actions |
+| Container registry | GHCR |
+
+Versions are pinned in `pnpm-lock.yaml` when the scaffold lands.
+
+## Architecture
+
+```text
+Browser
+  ├── Clerk session cookie
+  ├── Server Components ──► Prisma ──► PostgreSQL
+  └── Client components ──► Route Handlers ──► Zod ──► Prisma ──► PostgreSQL
+                                  │
+                                  └── Clerk auth + ownership checks
+```
+
+- Server Components fetch initial data directly through Prisma.
+- Client components call Route Handlers for mutations.
+- Zustand owns the interactive task-board state and optimistic updates.
+- Zod schemas are shared by forms and Route Handlers so the client and server agree on the contract.
+- Every protected Route Handler checks the Clerk session and resource ownership on the server.
+
+## Getting started
+
+The application scaffold is added by PR R1. Once it is merged:
+
+### Prerequisites
+
+- Node.js 24+
+- pnpm 10+
+- Docker
+- A Clerk development instance
+
+### Local setup
+
+```bash
+git clone https://github.com/richardtwc/pr-workflow-lab.git
+cd pr-workflow-lab
+pnpm install
+cp .env.example .env.local
+docker compose up -d db
+pnpm db:migrate
+pnpm db:seed
+pnpm dev
+```
+
+Open <http://localhost:3000>.
+
+### Environment variables
+
+Copy `.env.example` to `.env.local` and fill in the Clerk values. Never commit `.env.local`.
+
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL` | PostgreSQL connection string |
+| `NEXT_PUBLIC_APP_URL` | Public application URL |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Clerk publishable key |
+| `CLERK_SECRET_KEY` | Clerk secret key, server-only |
+| `NEXT_PUBLIC_CLERK_SIGN_IN_URL` | Clerk sign-in route |
+| `NEXT_PUBLIC_CLERK_SIGN_UP_URL` | Clerk sign-up route |
+| `NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL` | Post-sign-in redirect |
+| `NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL` | Post-sign-up redirect |
+| `E2E_CLERK_USER_EMAIL` | Playwright test-user email |
+| `E2E_CLERK_USER_PASSWORD` | Playwright test-user password |
+| `PLAYWRIGHT_BASE_URL` | Playwright base URL |
+| `SEED_CLERK_USER_ID` | Optional Clerk user id for local seed data |
+
+### Clerk setup
+
+1. Create a development instance in the Clerk dashboard.
+2. Copy the publishable and secret keys into `.env.local`.
+3. Create a dedicated test user for Playwright.
+4. Add the four Clerk/E2E values as GitHub Actions secrets before the E2E PR:
+   - `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`
+   - `CLERK_SECRET_KEY`
+   - `E2E_CLERK_USER_EMAIL`
+   - `E2E_CLERK_USER_PASSWORD`
+
+Do not put secrets in the repository, an issue, a PR description, or chat.
+
+## Scripts
+
+These scripts are introduced by the scaffold and tooling PRs.
+
+| Command | Purpose |
+|---|---|
+| `pnpm dev` | Start the development server |
+| `pnpm build` | Production build |
+| `pnpm start` | Start the production server |
+| `pnpm lint` | Run ESLint |
+| `pnpm lint:fix` | Fix ESLint issues |
+| `pnpm format` | Format with Prettier |
+| `pnpm format:check` | Check formatting |
+| `pnpm typecheck` | Run TypeScript without emitting |
+| `pnpm test` | Run unit/component tests |
+| `pnpm test:watch` | Run unit/component tests in watch mode |
+| `pnpm test:e2e` | Run Playwright |
+| `pnpm verify` | Format check + lint + typecheck + unit tests + build |
+| `pnpm db:generate` | Generate Prisma Client |
+| `pnpm db:migrate` | Create/apply a development migration |
+| `pnpm db:seed` | Seed local data |
+| `pnpm db:studio` | Open Prisma Studio |
+
+## Testing
+
+- **Unit/component:** Vitest + React Testing Library. Cover schemas, stores, and important UI states.
+- **E2E:** Playwright. Cover the public page, auth redirects, and an authenticated project/task flow using the Clerk test user.
+- **CI:** quality checks run on every PR; E2E runs with a Postgres service container and Clerk secrets.
+
+## CI/CD
+
+### CI
+
+The quality workflow runs:
+
+1. Install dependencies with a frozen lockfile.
+2. Generate Prisma Client.
+3. Check formatting.
+4. Lint.
+5. Type-check.
+6. Run unit/component tests.
+7. Build the application.
+
+The E2E workflow runs against a Postgres service container with migrations and a Clerk test user.
+
+### CD
+
+On a successful push to `main`, the CD workflow builds the Next.js standalone Docker image and pushes it to GHCR with:
+
+- `ghcr.io/richardtwc/pr-workflow-lab:sha-<commit>`
+- `ghcr.io/richardtwc/pr-workflow-lab:latest`
+
+Deployment instructions live in `docs/workflow.md` and the CD PR.
+
+## Collaboration workflow
+
+This repository uses two accounts to simulate a small team:
+
+- `richardtwc` — maintainer, repository owner, infrastructure
+- `sjtwc` — contributor, feature development
+
+The short version:
+
+1. Branch from `main`.
+2. Open a PR linked to an issue.
+3. The **other** account reviews.
+4. Resolve every conversation.
+5. Wait for required checks.
+6. A **human** squash-merges the PR.
+7. Sync `main` and start the next branch.
+
+Agents never merge. See [`AGENTS.md`](AGENTS.md) and [`docs/workflow.md`](docs/workflow.md) for the full rules.
+
+## Roadmap
+
+| Wave | PRs | Outcome |
+|---|---|---|
+| 0 | S1 | Team conventions and documentation |
+| 1 | R1–R3, S2–S3 | Scaffold, tooling, CI, database, auth |
+| 2 | R4–R5, S4–S8 | Projects, tasks, landing, auth pages |
+| 3 | R6–R8 | Playwright E2E, CI hardening, GHCR CD |
+
+The detailed 16-PR split is in [`docs/workflow.md`](docs/workflow.md).
+
+## Troubleshooting
+
+- **Clerk redirects to the wrong page:** check the `NEXT_PUBLIC_CLERK_*` URLs in `.env.local`.
+- **Prisma cannot connect:** make sure `docker compose up -d db` is running and `DATABASE_URL` matches the Compose service.
+- **Playwright cannot sign in:** confirm the test user exists and `E2E_CLERK_USER_EMAIL` / `E2E_CLERK_USER_PASSWORD` are set.
+- **CI fails on a missing secret:** add the repository secret in GitHub Settings → Secrets and variables → Actions.
+- **Branch protection blocks a merge:** confirm the PR has an approval from the non-author account and all required checks are green.
