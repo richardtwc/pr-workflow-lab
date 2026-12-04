@@ -1,0 +1,3 @@
+# Default owners: both maintainers can review any path.
+# The approval must come from the account that did not author the PR.
+* @richardtwc @sjtwc
