@@ -8,7 +8,10 @@ export function SiteFooter() {
     <footer className="border-t border-border/70 bg-background">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 sm:px-6 md:flex-row md:items-start md:justify-between">
         <div className="space-y-2">
-          <Link href="/" className="inline-flex items-center gap-2 text-sm font-semibold">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-sm font-semibold"
+          >
             <CheckCircle2 className="size-4 text-primary" aria-hidden="true" />
             {siteConfig.name}
           </Link>

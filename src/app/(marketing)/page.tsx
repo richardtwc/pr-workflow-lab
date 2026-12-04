@@ -61,11 +61,11 @@ export default function HomePage() {
           </Badge>
 
           <div className="space-y-4">
-            <h1 className="max-w-2xl text-balance text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
               A small app for a very real
               <span className="text-primary"> pull-request workflow</span>.
             </h1>
-            <p className="max-w-xl text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
+            <p className="max-w-xl text-base leading-7 text-pretty text-muted-foreground sm:text-lg">
               TaskFlow is a deliberately compact fullstack project: Clerk auth,
               Prisma and PostgreSQL, Zod boundaries, Zustand board state, and a
               CI pipeline that gates every merge.
@@ -73,7 +73,10 @@ export default function HomePage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <Link href="/dashboard" className={cn(buttonVariants({ size: "lg" }))}>
+            <Link
+              href="/dashboard"
+              className={cn(buttonVariants({ size: "lg" }))}
+            >
               Open dashboard
               <ArrowRight aria-hidden="true" />
             </Link>
@@ -96,8 +99,8 @@ export default function HomePage() {
           <CardHeader>
             <CardTitle>Build status</CardTitle>
             <CardDescription>
-              The scaffold is in place. Data, auth, and features land in the next
-              waves.
+              The scaffold is in place. Data, auth, and features land in the
+              next waves.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
@@ -123,12 +126,15 @@ export default function HomePage() {
 
       <section aria-labelledby="features-heading" className="pb-20">
         <div className="mb-6 space-y-2">
-          <h2 id="features-heading" className="text-2xl font-semibold tracking-tight">
+          <h2
+            id="features-heading"
+            className="text-2xl font-semibold tracking-tight"
+          >
             What the app practises
           </h2>
           <p className="max-w-2xl text-sm text-muted-foreground">
-            Each feature is small enough for one reviewable PR, but exercises the
-            full stack from database to browser.
+            Each feature is small enough for one reviewable PR, but exercises
+            the full stack from database to browser.
           </p>
         </div>
 
@@ -155,7 +161,9 @@ export default function HomePage() {
         <Card>
           <CardHeader>
             <Database className="size-5 text-primary" aria-hidden="true" />
-            <CardTitle className="pt-2 text-base">PostgreSQL + Prisma</CardTitle>
+            <CardTitle className="pt-2 text-base">
+              PostgreSQL + Prisma
+            </CardTitle>
             <CardDescription>
               Migrations, seed data, and ownership-scoped queries.
             </CardDescription>
@@ -174,7 +182,9 @@ export default function HomePage() {
         <Card>
           <CardHeader>
             <GitBranch className="size-5 text-primary" aria-hidden="true" />
-            <CardTitle className="pt-2 text-base">Reviewable by default</CardTitle>
+            <CardTitle className="pt-2 text-base">
+              Reviewable by default
+            </CardTitle>
             <CardDescription>
               Conventional commits, linked issues, and a non-author approval
               before the manual merge.

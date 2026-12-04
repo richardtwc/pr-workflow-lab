@@ -94,10 +94,10 @@ Target layout after the foundation PRs:
 
 This repository deliberately uses two GitHub accounts to simulate a small team.
 
-| Account | Role | Commit identity |
-|---|---|---|
+| Account      | Role                                         | Commit identity                                             |
+| ------------ | -------------------------------------------- | ----------------------------------------------------------- |
 | `richardtwc` | Maintainer, repository owner, infrastructure | `richardtwc <87139718+richardtwc@users.noreply.github.com>` |
-| `sjtwc` | Contributor, feature development | `Richard Tsang <126203164+sjtwc@users.noreply.github.com>` |
+| `sjtwc`      | Contributor, feature development             | `Richard Tsang <126203164+sjtwc@users.noreply.github.com>`  |
 
 Rules:
 
@@ -279,3 +279,21 @@ A PR is done when:
 ## 14. Roadmap
 
 The 16-PR plan is tracked in `docs/workflow.md` and the GitHub milestone. The first checkpoint is S1, this documentation PR. Application implementation begins only after a human merges S1.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

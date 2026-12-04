@@ -15,15 +15,16 @@ git config user.email
 
 Expected identities:
 
-| Account | Name | Email |
-|---|---|---|
-| `richardtwc` | `richardtwc` | `87139718+richardtwc@users.noreply.github.com` |
-| `sjtwc` | `Richard Tsang` | `126203164+sjtwc@users.noreply.github.com` |
+| Account      | Name            | Email                                          |
+| ------------ | --------------- | ---------------------------------------------- |
+| `richardtwc` | `richardtwc`    | `87139718+richardtwc@users.noreply.github.com` |
+| `sjtwc`      | `Richard Tsang` | `126203164+sjtwc@users.noreply.github.com`     |
 
 ## Development setup
 
 ```bash
 pnpm install
+pnpm exec playwright install chromium
 cp .env.example .env.local
 docker compose up -d db
 pnpm db:migrate
@@ -35,6 +36,12 @@ Run the full pre-PR gate:
 
 ```bash
 pnpm verify
+```
+
+Run the browser suite when the change touches a user-facing flow:
+
+```bash
+pnpm test:e2e
 ```
 
 ## Workflow
@@ -82,7 +89,7 @@ Closes #12
 Rules:
 
 - Imperative summary, 72 characters or fewer.
-- Explain *why* in the body.
+- Explain _why_ in the body.
 - Reference the issue.
 - Do not commit secrets, generated build output, or editor files.
 
@@ -160,20 +167,20 @@ git branch -d <branch>
 
 ## Labels
 
-| Label | Meaning |
-|---|---|
-| `type: feature` | New user-facing capability |
-| `type: bug` | Defect or regression |
-| `type: chore` | Tooling, CI, docs, maintenance |
-| `area: web` | Next.js pages and components |
-| `area: api` | Route Handlers and services |
-| `area: data` | Prisma schema and migrations |
-| `area: auth` | Clerk integration |
-| `area: testing` | Unit, component, or E2E tests |
-| `area: ci` | GitHub Actions and release automation |
-| `priority: high` | Blocks the current milestone |
-| `priority: medium` | Normal milestone work |
-| `priority: low` | Nice to have |
+| Label              | Meaning                               |
+| ------------------ | ------------------------------------- |
+| `type: feature`    | New user-facing capability            |
+| `type: bug`        | Defect or regression                  |
+| `type: chore`      | Tooling, CI, docs, maintenance        |
+| `area: web`        | Next.js pages and components          |
+| `area: api`        | Route Handlers and services           |
+| `area: data`       | Prisma schema and migrations          |
+| `area: auth`       | Clerk integration                     |
+| `area: testing`    | Unit, component, or E2E tests         |
+| `area: ci`         | GitHub Actions and release automation |
+| `priority: high`   | Blocks the current milestone          |
+| `priority: medium` | Normal milestone work                 |
+| `priority: low`    | Nice to have                          |
 
 ## Co-authorship
 

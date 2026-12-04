@@ -16,7 +16,10 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className={cn(buttonVariants({ variant: "outline", size: "sm" }), "mt-6")}
+        className={cn(
+          buttonVariants({ variant: "outline", size: "sm" }),
+          "mt-6",
+        )}
       >
         <ArrowLeft aria-hidden="true" />
         Back home
