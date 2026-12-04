@@ -2,7 +2,7 @@
 
 A small but modern fullstack project and task board for practising **feature branches, pull-request reviews, CI checks, and manual merges**.
 
-> **Status: Phase 0 — team conventions.** This repository currently contains the collaboration setup. The application scaffold lands in PR R1, followed by the data, auth, project, task, and testing PRs described in [`docs/workflow.md`](docs/workflow.md).
+> **Status: Phase 1 — web scaffold in place.** The Next.js, TypeScript, and Tailwind shell is ready. Data, auth, projects, tasks, and end-to-end tests land in the next waves described in [`docs/workflow.md`](docs/workflow.md).
 
 ## Why this project exists
 
@@ -73,7 +73,16 @@ Browser
 
 ## Getting started
 
-The application scaffold is added by PR R1. Once it is merged:
+The web scaffold is in place. Database and auth commands become available after S2 and S3. Until then, use:
+
+```bash
+pnpm install
+pnpm dev
+pnpm build
+pnpm lint
+```
+
+Once the data/auth PRs land, use the full setup below.
 
 ### Prerequisites
 
