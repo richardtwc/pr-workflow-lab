@@ -227,6 +227,8 @@ If `sjtwc` pushes the contribution commit directly, `richardtwc` must still make
 - Squash merge only
 - Delete the branch after merge
 
+The quality workflow lives in `.github/workflows/ci.yml`. It uses placeholder Clerk and database values so the build needs no real secrets.
+
 Required checks are enabled progressively:
 
 - Before R3: review only.

@@ -1,5 +1,7 @@
 # TaskFlow
 
+[![CI](https://github.com/richardtwc/pr-workflow-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/richardtwc/pr-workflow-lab/actions/workflows/ci.yml)
+
 A small but modern fullstack project and task board for practising **feature branches, pull-request reviews, CI checks, and manual merges**.
 
 > **Status: Phase 1 — scaffold and quality tooling in place.** The Next.js, TypeScript, and Tailwind shell is ready, and the local lint, format, unit-test, and Playwright gates are wired up. Data, auth, projects, and tasks land in the next waves described in [`docs/workflow.md`](docs/workflow.md).
@@ -178,15 +180,17 @@ pnpm exec playwright install chromium
 
 ### CI
 
-The quality workflow runs:
+The `.github/workflows/ci.yml` quality workflow runs on every pull request and every push to `main`:
 
 1. Install dependencies with a frozen lockfile.
-2. Generate Prisma Client.
+2. Generate Prisma Client when `prisma/schema.prisma` exists.
 3. Check formatting.
 4. Lint.
 5. Type-check.
 6. Run unit/component tests.
 7. Build the application.
+
+The `quality` job is the required branch-protection check. It uses placeholder Clerk values and a local-only database URL, so it does not need real secrets or a database.
 
 The E2E workflow runs against a Postgres service container with migrations and a Clerk test user.
 
