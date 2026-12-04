@@ -32,6 +32,13 @@ pnpm db:seed
 pnpm dev
 ```
 
+After changing `prisma/schema.prisma`, create and apply a migration, then regenerate the client:
+
+```bash
+pnpm db:migrate --name <change-name>
+pnpm db:generate
+```
+
 Run the full pre-PR gate:
 
 ```bash

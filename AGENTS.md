@@ -231,6 +231,16 @@ Suggested squash message format:
 - Prefer small, composable components over large page files.
 - Keep error responses consistent and do not leak internal details to clients.
 
+### Data layer
+
+- Prisma 7 uses the `prisma-client` generator and the `@prisma/adapter-pg` driver adapter.
+- Change `prisma/schema.prisma`, then create a migration with `pnpm db:migrate --name <change>`.
+- Run `pnpm db:generate` after schema changes or when `src/generated/prisma` is missing.
+- `src/generated/` is ignored and must not be committed.
+- Applied migrations are immutable; never edit an existing migration.
+- Use `pnpm db:migrate` locally and `pnpm db:migrate:deploy` in CI or a deployed environment.
+- Do not use `prisma db push` for shared or production databases.
+
 ## 10. Testing
 
 - Unit and component tests: Vitest + React Testing Library.

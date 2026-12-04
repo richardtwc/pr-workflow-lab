@@ -4,7 +4,7 @@
 
 A small but modern fullstack project and task board for practising **feature branches, pull-request reviews, CI checks, and manual merges**.
 
-> **Status: Phase 1 — scaffold and quality tooling in place.** The Next.js, TypeScript, and Tailwind shell is ready, and the local lint, format, unit-test, and Playwright gates are wired up. Data, auth, projects, and tasks land in the next waves described in [`docs/workflow.md`](docs/workflow.md).
+> **Status: Phase 1 — scaffold, tooling, and data layer in place.** The Next.js, TypeScript, and Tailwind shell is ready, the local quality gates are wired up, and PostgreSQL/Prisma is ready for auth and feature work. Auth, projects, and tasks land in the next waves described in [`docs/workflow.md`](docs/workflow.md).
 
 ## Why this project exists
 
@@ -75,16 +75,7 @@ Browser
 
 ## Getting started
 
-The web scaffold is in place. Database and auth commands become available after S2 and S3. Until then, use:
-
-```bash
-pnpm install
-pnpm dev
-pnpm build
-pnpm lint
-```
-
-Once the data/auth PRs land, use the full setup below.
+The web scaffold and PostgreSQL/Prisma data layer are in place. Clerk authentication lands in S3. The full local setup below works now; seeding demo data requires a Clerk user id after S3.
 
 ### Prerequisites
 
@@ -108,6 +99,25 @@ pnpm dev
 
 Open <http://localhost:3000>.
 
+### Database
+
+`docker compose up -d db` starts PostgreSQL 17 with:
+
+- database `taskflow`
+- user `postgres`
+- password `postgres`
+- host port `5433` (mapped to container port `5432`)
+
+The host port is `5433` so the project can run alongside an existing PostgreSQL on `5432`. Update `DATABASE_URL` if you change it.
+
+Prisma 7 uses a driver adapter (`@prisma/adapter-pg`) and generates the client into `src/generated/prisma`. The generated directory is ignored. `postinstall` runs on a fresh install; after pulling schema changes or if the client is missing, run `pnpm db:generate`.
+
+To seed a demo project, set `SEED_CLERK_USER_ID` to your Clerk user id and optionally `SEED_USER_EMAIL`, then run:
+
+```bash
+pnpm db:seed
+```
+
 ### Environment variables
 
 Copy `.env.example` to `.env.local` and fill in the Clerk values. Never commit `.env.local`.
@@ -126,6 +136,7 @@ Copy `.env.example` to `.env.local` and fill in the Clerk values. Never commit `
 | `E2E_CLERK_USER_PASSWORD`             | Playwright test-user password              |
 | `PLAYWRIGHT_BASE_URL`                 | Playwright base URL                        |
 | `SEED_CLERK_USER_ID`                  | Optional Clerk user id for local seed data |
+| `SEED_USER_EMAIL`                     | Optional email for the seeded demo user    |
 
 ### Clerk setup
 
@@ -142,27 +153,27 @@ Do not put secrets in the repository, an issue, a PR description, or chat.
 
 ## Scripts
 
-These scripts are available as the scaffold and tooling PRs land. Database scripts are added in S2.
-
-| Command             | Purpose                                              |
-| ------------------- | ---------------------------------------------------- |
-| `pnpm dev`          | Start the development server                         |
-| `pnpm build`        | Production build                                     |
-| `pnpm start`        | Start the production server                          |
-| `pnpm lint`         | Run ESLint                                           |
-| `pnpm lint:fix`     | Fix ESLint issues                                    |
-| `pnpm format`       | Format with Prettier                                 |
-| `pnpm format:check` | Check formatting                                     |
-| `pnpm typecheck`    | Run TypeScript without emitting                      |
-| `pnpm test`         | Run unit/component tests                             |
-| `pnpm test:watch`   | Run unit/component tests in watch mode               |
-| `pnpm test:e2e`     | Run Playwright                                       |
-| `pnpm test:e2e:ui`  | Open the Playwright UI                               |
-| `pnpm verify`       | Format check + lint + typecheck + unit tests + build |
-| `pnpm db:generate`  | Generate Prisma Client                               |
-| `pnpm db:migrate`   | Create/apply a development migration                 |
-| `pnpm db:seed`      | Seed local data                                      |
-| `pnpm db:studio`    | Open Prisma Studio                                   |
+| Command                  | Purpose                                              |
+| ------------------------ | ---------------------------------------------------- |
+| `pnpm dev`               | Start the development server                         |
+| `pnpm build`             | Production build                                     |
+| `pnpm start`             | Start the production server                          |
+| `pnpm lint`              | Run ESLint                                           |
+| `pnpm lint:fix`          | Fix ESLint issues                                    |
+| `pnpm format`            | Format with Prettier                                 |
+| `pnpm format:check`      | Check formatting                                     |
+| `pnpm typecheck`         | Run TypeScript without emitting                      |
+| `pnpm test`              | Run unit/component tests                             |
+| `pnpm test:watch`        | Run unit/component tests in watch mode               |
+| `pnpm test:e2e`          | Run Playwright                                       |
+| `pnpm test:e2e:ui`       | Open the Playwright UI                               |
+| `pnpm verify`            | Format check + lint + typecheck + unit tests + build |
+| `pnpm db:generate`       | Generate Prisma Client                               |
+| `pnpm db:migrate`        | Create/apply a development migration                 |
+| `pnpm db:migrate:deploy` | Apply committed migrations in a deployed environment |
+| `pnpm db:seed`           | Seed local data                                      |
+| `pnpm db:studio`         | Open Prisma Studio                                   |
+| `pnpm db:reset`          | Reset the local database and reapply migrations      |
 
 ## Testing
 
@@ -236,7 +247,7 @@ The detailed 16-PR split is in [`docs/workflow.md`](docs/workflow.md).
 ## Troubleshooting
 
 - **Clerk redirects to the wrong page:** check the `NEXT_PUBLIC_CLERK_*` URLs in `.env.local`.
-- **Prisma cannot connect:** make sure `docker compose up -d db` is running and `DATABASE_URL` matches the Compose service.
+- **Prisma cannot connect:** make sure `docker compose up -d db` is running and `DATABASE_URL` uses host port `5433` (or the port you mapped). Run `pnpm db:migrate` after changing the schema.
 - **Playwright cannot sign in:** confirm the test user exists and `E2E_CLERK_USER_EMAIL` / `E2E_CLERK_USER_PASSWORD` are set.
 - **CI fails on a missing secret:** add the repository secret in GitHub Settings → Secrets and variables → Actions.
 - **Branch protection blocks a merge:** confirm the PR has an approval from the non-author account and all required checks are green.
