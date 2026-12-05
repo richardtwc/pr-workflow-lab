@@ -4,7 +4,7 @@
 
 A small but modern fullstack project and task board for practising **feature branches, pull-request reviews, CI checks, and manual merges**.
 
-> **Status: Phase 4 — Playwright auth infrastructure in place.** The Next.js, TypeScript, and Tailwind shell is ready, the local quality gates are wired up, PostgreSQL/Prisma is ready, Clerk protects the app shell, the project dashboard and task board are live, the landing and auth pages are polished, and the Clerk-backed Playwright fixtures are ready. The GHCR release pipeline is the remaining wave.
+> **Status: Phase 5 — authenticated E2E runs in CI.** The Next.js, TypeScript, and Tailwind shell is ready, the local quality gates are wired up, PostgreSQL/Prisma is ready, Clerk protects the app shell, the project dashboard and task board are live, the landing and auth pages are polished, and the Clerk-backed Playwright suite runs against Postgres in CI. The GHCR release pipeline is the remaining wave.
 
 ## Why this project exists
 
@@ -263,28 +263,38 @@ pnpm exec playwright install chromium
 ```
 
 - **Unit/component:** Vitest + React Testing Library. Cover schemas, stores, and important UI states. Run with `pnpm test`.
-- **E2E:** Playwright. Cover the public page, auth redirects, and an authenticated dashboard smoke test using the Clerk test user. Run with `pnpm test:e2e`.
-- **Clerk E2E setup:** `tests/e2e/global.setup.ts` calls `clerkSetup()` when real keys are present. `tests/e2e/fixtures.ts` exposes a `signedInPage` fixture that uses `clerk.signIn()` with the password strategy.
-- **Skip behaviour:** the browser suite skips while placeholder keys or missing `E2E_CLERK_USER_*` credentials are present, and prints a clear reason.
-- **CI:** quality checks run on every PR; the E2E job and Postgres service container land in R7.
+- **E2E:** Playwright. Cover the public page, auth redirects, authenticated project CRUD, and authenticated task CRUD using the Clerk test user. Run with `pnpm test:e2e`.
+- **Clerk E2E setup:** `tests/e2e/global.setup.ts` calls `clerkSetup()` when real keys are present. `tests/e2e/fixtures.ts` exposes a `signedInPage` fixture that uses email-based `clerk.signIn()`.
+- **Skip behaviour:** the browser suite skips while placeholder keys or a missing `E2E_CLERK_USER_EMAIL` are present, and prints a clear reason.
+- **CI:** `quality` runs on every PR; the `e2e` job runs against a Postgres service container with migrations and Clerk secrets.
 
 ## CI/CD
 
 ### CI
 
-The `.github/workflows/ci.yml` quality workflow runs on every pull request and every push to `main`:
+The `.github/workflows/ci.yml` pipeline runs on every pull request and every push to `main`.
 
-1. Install dependencies with a frozen lockfile.
-2. Generate Prisma Client when `prisma/schema.prisma` exists.
-3. Check formatting.
-4. Lint.
-5. Type-check.
-6. Run unit/component tests.
-7. Build the application.
+The `quality` job:
 
-The `quality` job is the required branch-protection check. It uses placeholder Clerk values and a local-only database URL, so it does not need real secrets or a database.
+1. Installs dependencies with a frozen lockfile.
+2. Generates Prisma Client when `prisma/schema.prisma` exists.
+3. Checks formatting.
+4. Lints.
+5. Type-checks.
+6. Runs unit/component tests.
+7. Builds the application.
 
-The E2E workflow runs against a Postgres service container with migrations and a Clerk test user.
+The `quality` job uses placeholder Clerk values and a local-only database URL, so it does not need real secrets or a database.
+
+The `e2e` job runs after `quality` and:
+
+1. Starts a PostgreSQL 17 service container.
+2. Applies committed migrations.
+3. Installs Chromium with system dependencies.
+4. Runs the Clerk-backed Playwright suite.
+5. Uploads Playwright artifacts on failure.
+
+The `e2e` job uses the repository's Clerk secrets and test-user email. Both `quality` and `e2e` are required branch-protection checks after R7.
 
 ### CD
 

@@ -45,7 +45,7 @@ export function ProjectCard({
   onCancelDelete,
 }: ProjectCardProps) {
   return (
-    <Card className="flex h-full flex-col">
+    <Card data-testid="project-card" className="flex h-full flex-col">
       <CardHeader className="space-y-2">
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-1">

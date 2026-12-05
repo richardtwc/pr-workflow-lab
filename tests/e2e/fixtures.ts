@@ -6,17 +6,11 @@ import { getE2EClerkCredentials } from "./clerk-config";
 
 export const test = base.extend<{ signedInPage: Page }>({
   signedInPage: async ({ page }, use) => {
-    const { email, password } = getE2EClerkCredentials();
+    const { email } = getE2EClerkCredentials();
 
     await page.goto("/");
-    await clerk.signIn({
-      page,
-      signInParams: {
-        strategy: "password",
-        identifier: email,
-        password,
-      },
-    });
+    await clerk.loaded({ page });
+    await clerk.signIn({ page, emailAddress: email });
 
     await page.goto("/dashboard");
     await expect(page).toHaveURL(/\/dashboard/);

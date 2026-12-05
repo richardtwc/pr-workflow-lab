@@ -57,7 +57,7 @@ export function TaskCard({
   const dueDateLabel = formatDueDate(task.dueDate);
 
   return (
-    <Card>
+    <Card data-testid="task-card">
       <CardHeader className="space-y-2 p-4">
         <div className="flex items-start justify-between gap-2">
           <CardTitle className="text-base leading-snug break-words">
