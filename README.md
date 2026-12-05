@@ -4,7 +4,7 @@
 
 A small but modern fullstack project and task board for practising **feature branches, pull-request reviews, CI checks, and manual merges**.
 
-> **Status: Phase 5 — authenticated E2E runs in CI.** The Next.js, TypeScript, and Tailwind shell is ready, the local quality gates are wired up, PostgreSQL/Prisma is ready, Clerk protects the app shell, the project dashboard and task board are live, the landing and auth pages are polished, and the Clerk-backed Playwright suite runs against Postgres in CI. The GHCR release pipeline is the remaining wave.
+> **Status: Phase 6 — complete.** The Next.js app, Clerk auth, Prisma data layer, project dashboard, task board, landing/auth pages, Clerk-backed Playwright suite, quality/E2E CI, and GHCR container release pipeline are all in place.
 
 ## Why this project exists
 
@@ -298,12 +298,16 @@ The `e2e` job uses the repository's Clerk secrets and test-user email. Both `qua
 
 ### CD
 
-On a successful push to `main`, the CD workflow builds the Next.js standalone Docker image and pushes it to GHCR with:
+When CI succeeds on `main`, the CD workflow builds the standalone Next.js image, pushes it to GHCR, and runs a container health smoke test.
+
+Tags:
 
 - `ghcr.io/richardtwc/pr-workflow-lab:sha-<commit>`
 - `ghcr.io/richardtwc/pr-workflow-lab:latest`
 
-Deployment instructions live in `docs/workflow.md` and the CD PR.
+The image runs as a non-root user and exposes `/api/health`. `NEXT_PUBLIC_*` values are baked in at build time; `CLERK_SECRET_KEY` and `DATABASE_URL` are injected at runtime and never baked into the image.
+
+See [`docs/deployment.md`](docs/deployment.md) for local builds, GHCR pulls, migrations, health checks, and rollback.
 
 ## Collaboration workflow
 
@@ -333,7 +337,7 @@ Agents never merge. See [`AGENTS.md`](AGENTS.md) and [`docs/workflow.md`](docs/w
 | 2    | R4–R5, S4–S8 | Projects, tasks, landing, auth pages  |
 | 3    | R6–R8        | Playwright E2E, CI hardening, GHCR CD |
 
-The detailed 16-PR split is in [`docs/workflow.md`](docs/workflow.md).
+The detailed 16-PR split is in [`docs/workflow.md`](docs/workflow.md). The roadmap is complete once R8 merges.
 
 ## Troubleshooting
 
