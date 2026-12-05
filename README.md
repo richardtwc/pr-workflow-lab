@@ -4,7 +4,7 @@
 
 A small but modern fullstack project and task board for practising **feature branches, pull-request reviews, CI checks, and manual merges**.
 
-> **Status: Phase 1 — scaffold, tooling, data, and auth foundation in place.** The Next.js, TypeScript, and Tailwind shell is ready, the local quality gates are wired up, PostgreSQL/Prisma is ready, and Clerk protects the app shell. Projects and tasks land in the next waves described in [`docs/workflow.md`](docs/workflow.md).
+> **Status: Phase 2 — projects API in place.** The Next.js, TypeScript, and Tailwind shell is ready, the local quality gates are wired up, PostgreSQL/Prisma is ready, Clerk protects the app shell, and the projects API is implemented. Dashboard project UI and tasks land in the next waves described in [`docs/workflow.md`](docs/workflow.md).
 
 ## Why this project exists
 
@@ -160,6 +160,33 @@ Do not put secrets in the repository, an issue, a PR description, or chat.
 - `/sign-in` and `/sign-up` use Clerk's prebuilt components.
 
 The browser suite skips when placeholder Clerk keys are detected. Add real keys to `.env.local` to run it.
+
+### Projects API
+
+All endpoints require a Clerk session and scope queries to the current user.
+
+| Method   | Path                | Result                    |
+| -------- | ------------------- | ------------------------- |
+| `GET`    | `/api/projects`     | `200 { data: Project[] }` |
+| `POST`   | `/api/projects`     | `201 { data: Project }`   |
+| `PATCH`  | `/api/projects/:id` | `200 { data: Project }`   |
+| `DELETE` | `/api/projects/:id` | `204`                     |
+
+Create and update bodies use `{ name, description? }`. `name` is required on create and limited to 80 characters; `description` is optional and limited to 500 characters.
+
+Errors use a consistent envelope:
+
+```json
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid project data.",
+    "details": [{ "path": "name", "message": "Name is required." }]
+  }
+}
+```
+
+Error codes: `UNAUTHORIZED`, `INVALID_JSON`, `VALIDATION_ERROR`, `NOT_FOUND`, `CONFLICT`, `INTERNAL_ERROR`.
 
 ## Scripts
 

@@ -250,6 +250,16 @@ Suggested squash message format:
 - Never expose `CLERK_SECRET_KEY` or import `src/lib/env/server.ts` from client code.
 - Use Clerk's `<Show>` component for server-rendered signed-in/signed-out UI. `SignedIn` and `SignedOut` were removed in Clerk Core 3.
 
+### API surface
+
+- Success responses use `{ data: ... }`.
+- Errors use `{ error: { code, message, details? } }` through `apiError()`.
+- Validate JSON bodies with `readJsonBody()` and Zod before touching Prisma.
+- Check the Clerk user and resource ownership inside every Route Handler; do not rely only on the proxy.
+- Next.js 16 route `params` are Promises: `const { id } = await params`.
+- Use the shared project service rather than writing Prisma queries directly in a route.
+- Return `404` for resources the current user cannot see, not `403`, to avoid leaking existence.
+
 ## 10. Testing
 
 - Unit and component tests: Vitest + React Testing Library.
