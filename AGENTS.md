@@ -288,6 +288,14 @@ Suggested squash message format:
 - Keep delete confirmations inline and keyboard-accessible.
 - Use the shared `taskStatusLabels` and `taskPriorityLabels` maps for user-facing text.
 
+### Marketing pages
+
+- Keep the public landing page a server component; do not depend on authenticated data.
+- Use semantic sections with `aria-labelledby` and exactly one `h1`.
+- Mark decorative illustrations and mockups `aria-hidden="true"`.
+- Keep the skip-to-content link in the root layout working.
+- Cover public-page content and CTA hrefs with RTL tests.
+
 ## 10. Testing
 
 - Unit and component tests: Vitest + React Testing Library.
