@@ -4,7 +4,7 @@
 
 A small but modern fullstack project and task board for practising **feature branches, pull-request reviews, CI checks, and manual merges**.
 
-> **Status: Phase 2 — projects UI and APIs in place.** The Next.js, TypeScript, and Tailwind shell is ready, the local quality gates are wired up, PostgreSQL/Prisma is ready, Clerk protects the app shell, the projects and tasks APIs are implemented, and the project dashboard is live. The task board lands in the next waves described in [`docs/workflow.md`](docs/workflow.md).
+> **Status: Phase 2 — project UI and task-board state in place.** The Next.js, TypeScript, and Tailwind shell is ready, the local quality gates are wired up, PostgreSQL/Prisma is ready, Clerk protects the app shell, the projects and tasks APIs are implemented, the project dashboard is live, and the task-board state store is ready. The interactive board UI lands in S6.
 
 ## Why this project exists
 
@@ -168,6 +168,14 @@ The browser suite skips when placeholder Clerk keys are detected. Add real keys 
 - Client mutations use the projects API and optimistic updates with rollback on failure.
 - `ProjectFilter` and `ProjectEmptyState` are shared dashboard components.
 - Project forms validate with the same Zod schema as the API.
+
+### Task board state
+
+- `src/stores/task-board-store.ts` owns tasks, filters, pending task ids, and the last error.
+- Status moves are optimistic with rollback on API failure.
+- `selectFilteredTasks()` applies status, priority, and text filters.
+- The store guards against a second move while a task is pending.
+- S6 wires the store into the board UI.
 
 ### API
 

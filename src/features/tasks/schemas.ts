@@ -6,6 +6,9 @@ export const taskPriorities = ["LOW", "MEDIUM", "HIGH"] as const;
 export const taskStatusSchema = z.enum(taskStatuses);
 export const taskPrioritySchema = z.enum(taskPriorities);
 
+export type TaskStatus = z.infer<typeof taskStatusSchema>;
+export type TaskPriority = z.infer<typeof taskPrioritySchema>;
+
 export const taskIdSchema = z.string().min(1).max(64);
 
 const taskTitle = z
