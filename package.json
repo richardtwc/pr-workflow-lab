@@ -41,6 +41,7 @@
     "zustand": "5.1.0"
   },
   "devDependencies": {
+    "@clerk/testing": "2.3.13",
     "@playwright/test": "^1.65.2",
     "@tailwindcss/turbopack": "4.3.3",
     "@testing-library/dom": "^10.4.2",

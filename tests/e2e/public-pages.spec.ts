@@ -1,21 +1,21 @@
 import { expect, test } from "@playwright/test";
 
-import { hasRealClerkConfig } from "./clerk-config";
+import { hasClerkKeys } from "./clerk-config";
 
 test.skip(
-  !hasRealClerkConfig,
+  !hasClerkKeys,
   "Set real Clerk keys in .env.local to run the browser suite.",
 );
 
-test("renders the landing shell and primary navigation", async ({ page }) => {
+test("renders the landing page and primary navigation", async ({ page }) => {
   const response = await page.goto("/");
 
   expect(response?.status()).toBe(200);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "A small app",
+    "Build the feature",
   );
   await expect(
-    page.getByRole("link", { name: /open dashboard/i }),
+    page.getByRole("link", { name: /open the dashboard/i }).first(),
   ).toBeVisible();
   await expect(
     page.getByRole("link", { name: /sign in/i }).first(),
