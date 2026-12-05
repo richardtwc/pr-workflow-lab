@@ -234,6 +234,7 @@ Required checks are enabled progressively:
 - Before R3: review only.
 - After R3: `quality` is required.
 - After R7: `e2e` is also required.
+- Current state: both `quality` and `e2e` are required.
 
 ## Agent hard stops
 

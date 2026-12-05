@@ -10,21 +10,21 @@ export const hasClerkKeys = Boolean(
   process.env.CLERK_SECRET_KEY !== PLACEHOLDER_SECRET_KEY,
 );
 
-export const hasE2EClerkUser = Boolean(
-  process.env.E2E_CLERK_USER_EMAIL && process.env.E2E_CLERK_USER_PASSWORD,
-);
+export const hasE2EClerkUser = Boolean(process.env.E2E_CLERK_USER_EMAIL);
 
 export const hasAuthenticatedE2E = hasClerkKeys && hasE2EClerkUser;
 
 export function getE2EClerkCredentials() {
   const email = process.env.E2E_CLERK_USER_EMAIL;
-  const password = process.env.E2E_CLERK_USER_PASSWORD;
 
-  if (!email || !password) {
+  if (!email) {
     throw new Error(
-      "E2E_CLERK_USER_EMAIL and E2E_CLERK_USER_PASSWORD must be set to run authenticated E2E tests.",
+      "E2E_CLERK_USER_EMAIL must be set to run authenticated E2E tests.",
     );
   }
 
-  return { email, password };
+  return {
+    email,
+    password: process.env.E2E_CLERK_USER_PASSWORD,
+  };
 }

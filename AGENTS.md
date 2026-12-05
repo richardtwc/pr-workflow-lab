@@ -207,7 +207,7 @@ A new push dismisses an existing approval. The reviewer must re-approve the late
 - Required before merge:
   - one non-author approval,
   - conversation resolution,
-  - required CI checks (enabled progressively),
+  - required CI checks (`quality` and `e2e`),
   - no force pushes or branch deletion on `main`.
 - Agents stop at “approved + checks green” and report the PR URL.
 
@@ -304,11 +304,12 @@ Suggested squash message format:
 
 - Unit and component tests: Vitest + React Testing Library.
 - Test Zod schemas, Zustand transitions, and important UI states.
-- E2E tests: Playwright, covering public pages, auth redirects, and authenticated CRUD.
+- E2E tests: Playwright, covering public pages, auth redirects, and authenticated project and task CRUD.
 - Mock Clerk and Prisma in unit tests; use a real Postgres service and a Clerk test user for E2E.
 - E2E uses `@clerk/testing`: `tests/e2e/global.setup.ts` calls `clerkSetup()`, and authenticated tests use the `signedInPage` fixture from `tests/e2e/fixtures.ts`.
-- Sign in with `clerk.signIn()` and the password strategy; never hardcode test credentials.
-- Skip browser tests with a clear message when Clerk keys or E2E credentials are missing.
+- Sign in with email-based `clerk.signIn()`; never hardcode test credentials.
+- The `e2e` CI job runs against a Postgres 17 service container, applies migrations, installs Chromium, and uploads artifacts on failure.
+- Skip browser tests with a clear message when Clerk keys or the E2E user email is missing.
 - Every bug fix should include a regression test.
 - Do not commit `.only` tests or disabled tests without an issue reference.
 
