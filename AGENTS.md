@@ -279,6 +279,15 @@ Suggested squash message format:
 - Use `selectFilteredTasks()` for the visible task list and keep filter values in the store.
 - Keep task dates as ISO strings in client state.
 
+### Task board UI
+
+- `TaskBoard` hydrates server-loaded tasks into the store and renders columns from store selectors.
+- Use `TaskForm` for create/edit; it validates with the shared task schema and sends a full task payload.
+- Task status moves go through `moveTask()`; edit and delete are optimistic with rollback.
+- Disable card controls while a task is pending.
+- Keep delete confirmations inline and keyboard-accessible.
+- Use the shared `taskStatusLabels` and `taskPriorityLabels` maps for user-facing text.
+
 ## 10. Testing
 
 - Unit and component tests: Vitest + React Testing Library.

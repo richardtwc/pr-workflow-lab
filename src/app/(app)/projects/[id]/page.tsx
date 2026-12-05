@@ -1,20 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ListChecks } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { EmptyState } from "@/components/ui/empty-state";
 import { projectIdSchema } from "@/features/projects/schemas";
 import { getProject, ProjectNotFoundError } from "@/features/projects/service";
+import { TaskBoard } from "@/features/tasks/components/task-board";
+import { toTaskSummary } from "@/features/tasks/mappers";
+import { listTasks } from "@/features/tasks/service";
 import { requireUser } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 
@@ -37,15 +32,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     notFound();
   }
 
-  const project = await getProject(user.id, parsedId.data).catch(
-    (error: unknown) => {
-      if (error instanceof ProjectNotFoundError) {
-        notFound();
-      }
+  const [project, tasks] = await Promise.all([
+    getProject(user.id, parsedId.data),
+    listTasks(user.id, parsedId.data, {}),
+  ]).catch((error: unknown) => {
+    if (error instanceof ProjectNotFoundError) {
+      notFound();
+    }
 
-      throw error;
-    },
-  );
+    throw error;
+  });
 
   return (
     <div className="space-y-8">
@@ -70,38 +66,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {project.description || "No description yet."}
           </p>
           <p className="text-xs text-muted-foreground">
-            {project._count.tasks}{" "}
-            {project._count.tasks === 1 ? "task" : "tasks"} in this project
+            {tasks.length} {tasks.length === 1 ? "task" : "tasks"} in this
+            project
           </p>
         </div>
       </header>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Task board</CardTitle>
-          <CardDescription>
-            The interactive board, optimistic task state, and task forms land in
-            S5 and S6.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <EmptyState
-            icon={<ListChecks className="size-5" aria-hidden="true" />}
-            title="Task board coming next"
-            description="The project shell and task counts are ready. The board columns and task CRUD UI are the next slice."
-            action={
-              <Link
-                href="/dashboard"
-                className={cn(
-                  buttonVariants({ variant: "outline", size: "sm" }),
-                )}
-              >
-                Back to projects
-              </Link>
-            }
-          />
-        </CardContent>
-      </Card>
+      <TaskBoard
+        projectId={project.id}
+        initialTasks={tasks.map(toTaskSummary)}
+      />
     </div>
   );
 }

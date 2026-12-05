@@ -85,6 +85,28 @@ describe("task board filters", () => {
   });
 });
 
+describe("task collection actions", () => {
+  it("adds, replaces, and removes tasks", () => {
+    const store = useTaskBoardStore.getState();
+    store.setTasks([reviewTask]);
+
+    store.addTask(shipTask);
+    expect(useTaskBoardStore.getState().tasks.map((task) => task.id)).toEqual([
+      "task_2",
+      "task_1",
+    ]);
+
+    store.replaceTask({ ...reviewTask, title: "Reviewed the PR" });
+    expect(
+      useTaskBoardStore.getState().tasks.find((task) => task.id === "task_1")
+        ?.title,
+    ).toBe("Reviewed the PR");
+
+    store.removeTask("task_1");
+    expect(useTaskBoardStore.getState().tasks).toEqual([shipTask]);
+  });
+});
+
 describe("moveTask", () => {
   it("optimistically moves a task and keeps the API result", async () => {
     const updated: TaskSummary = {

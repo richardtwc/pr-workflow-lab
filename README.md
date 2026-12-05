@@ -4,7 +4,7 @@
 
 A small but modern fullstack project and task board for practising **feature branches, pull-request reviews, CI checks, and manual merges**.
 
-> **Status: Phase 2 — project UI and task-board state in place.** The Next.js, TypeScript, and Tailwind shell is ready, the local quality gates are wired up, PostgreSQL/Prisma is ready, Clerk protects the app shell, the projects and tasks APIs are implemented, the project dashboard is live, and the task-board state store is ready. The interactive board UI lands in S6.
+> **Status: Phase 2 — full project and task UI in place.** The Next.js, TypeScript, and Tailwind shell is ready, the local quality gates are wired up, PostgreSQL/Prisma is ready, Clerk protects the app shell, the projects and tasks APIs are implemented, and the dashboard and task board are live. Playwright E2E and the GHCR release pipeline are the remaining waves.
 
 ## Why this project exists
 
@@ -164,18 +164,27 @@ The browser suite skips when placeholder Clerk keys are detected. Add real keys 
 ### Project UI
 
 - `/dashboard` lists the signed-in user's projects with search/filter, create, rename, and delete flows.
-- `/projects/[id]` is the project shell with description and task count; the interactive board lands in S6.
+- `/projects/[id]` renders the project header and the interactive task board.
 - Client mutations use the projects API and optimistic updates with rollback on failure.
 - `ProjectFilter` and `ProjectEmptyState` are shared dashboard components.
 - Project forms validate with the same Zod schema as the API.
 
+### Task board
+
+- The board has `To do`, `In progress`, and `Done` columns.
+- Create/edit forms cover title, description, status, priority, and due date.
+- Cards show priority, due date, edit/delete controls, and an accessible status selector.
+- Status moves, edits, and deletes are optimistic with rollback and visible errors.
+- Filters support text, status, and priority.
+- Task forms reuse the shared Zod task schema.
+
 ### Task board state
 
 - `src/stores/task-board-store.ts` owns tasks, filters, pending task ids, and the last error.
+- The server page loads tasks, and `TaskBoard` hydrates them into the store.
 - Status moves are optimistic with rollback on API failure.
 - `selectFilteredTasks()` applies status, priority, and text filters.
 - The store guards against a second move while a task is pending.
-- S6 wires the store into the board UI.
 
 ### API
 
