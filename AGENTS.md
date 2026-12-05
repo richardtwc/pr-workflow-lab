@@ -292,6 +292,16 @@ Suggested squash message format:
 - Keep delete confirmations inline and keyboard-accessible.
 - Use the shared `taskStatusLabels` and `taskPriorityLabels` maps for user-facing text.
 
+### Container and CD
+
+- The production image uses the Next.js standalone output and runs as the non-root `nextjs` user.
+- `NEXT_PUBLIC_*` values are build arguments and are baked into the image.
+- Never bake `CLERK_SECRET_KEY` or `DATABASE_URL` into the image; inject them at runtime.
+- `.dockerignore` must keep `.env*`, `src/generated`, test artefacts, and local agent files out of the build context.
+- The CD workflow runs only after CI succeeds on `main`, pushes SHA and `latest` tags to GHCR, and smoke-tests `/api/health`.
+- Run `pnpm db:migrate:deploy` before starting a new image in an environment.
+- Roll back by deploying the previous `sha-<commit>` tag; check migration compatibility first.
+
 ### Marketing pages
 
 - Keep the public landing page a server component; do not depend on authenticated data.
