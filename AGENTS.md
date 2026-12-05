@@ -261,6 +261,15 @@ Suggested squash message format:
 - Tasks are authorised through the owning project (`project.ownerId`); do not trust a client-supplied `projectId` for ownership.
 - Return `404` for resources the current user cannot see, not `403`, to avoid leaking existence.
 
+### Project UI
+
+- Server pages fetch initial projects through the project service and pass serialised `ProjectSummary` values to client components.
+- Client mutations use `src/features/projects/client.ts` and surface `ApiClientError` messages.
+- Project create/rename/delete interactions are optimistic and must roll back on failure.
+- Use the shared `ProjectFilter` and `ProjectEmptyState` components for dashboard filtering and empty states.
+- Keep dates as ISO strings in client state; format them at the edge.
+- Use the shared Zod project schema for client-side form validation as well as server validation.
+
 ## 10. Testing
 
 - Unit and component tests: Vitest + React Testing Library.
