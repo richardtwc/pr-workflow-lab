@@ -306,6 +306,9 @@ Suggested squash message format:
 - Test Zod schemas, Zustand transitions, and important UI states.
 - E2E tests: Playwright, covering public pages, auth redirects, and authenticated CRUD.
 - Mock Clerk and Prisma in unit tests; use a real Postgres service and a Clerk test user for E2E.
+- E2E uses `@clerk/testing`: `tests/e2e/global.setup.ts` calls `clerkSetup()`, and authenticated tests use the `signedInPage` fixture from `tests/e2e/fixtures.ts`.
+- Sign in with `clerk.signIn()` and the password strategy; never hardcode test credentials.
+- Skip browser tests with a clear message when Clerk keys or E2E credentials are missing.
 - Every bug fix should include a regression test.
 - Do not commit `.only` tests or disabled tests without an issue reference.
 

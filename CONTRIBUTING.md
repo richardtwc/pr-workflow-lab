@@ -52,6 +52,8 @@ Run the browser suite when the change touches a user-facing flow:
 pnpm test:e2e
 ```
 
+Authenticated E2E needs real Clerk keys plus `E2E_CLERK_USER_EMAIL` and `E2E_CLERK_USER_PASSWORD`. The suite skips with a clear reason when they are missing.
+
 ## Workflow
 
 ### 1. Sync `main`

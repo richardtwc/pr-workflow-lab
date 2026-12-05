@@ -4,7 +4,7 @@
 
 A small but modern fullstack project and task board for practising **feature branches, pull-request reviews, CI checks, and manual merges**.
 
-> **Status: Phase 3 — public and auth UI complete.** The Next.js, TypeScript, and Tailwind shell is ready, the local quality gates are wired up, PostgreSQL/Prisma is ready, Clerk protects the app shell, the project dashboard and task board are live, and the landing and auth pages are polished. Playwright E2E and the GHCR release pipeline are the remaining waves.
+> **Status: Phase 4 — Playwright auth infrastructure in place.** The Next.js, TypeScript, and Tailwind shell is ready, the local quality gates are wired up, PostgreSQL/Prisma is ready, Clerk protects the app shell, the project dashboard and task board are live, the landing and auth pages are polished, and the Clerk-backed Playwright fixtures are ready. The GHCR release pipeline is the remaining wave.
 
 ## Why this project exists
 
@@ -263,8 +263,10 @@ pnpm exec playwright install chromium
 ```
 
 - **Unit/component:** Vitest + React Testing Library. Cover schemas, stores, and important UI states. Run with `pnpm test`.
-- **E2E:** Playwright. Cover the public page, auth redirects, and an authenticated project/task flow using the Clerk test user. Run with `pnpm test:e2e`. The suite skips while placeholder Clerk keys are present.
-- **CI:** quality checks run on every PR; E2E runs with a Postgres service container and Clerk secrets.
+- **E2E:** Playwright. Cover the public page, auth redirects, and an authenticated dashboard smoke test using the Clerk test user. Run with `pnpm test:e2e`.
+- **Clerk E2E setup:** `tests/e2e/global.setup.ts` calls `clerkSetup()` when real keys are present. `tests/e2e/fixtures.ts` exposes a `signedInPage` fixture that uses `clerk.signIn()` with the password strategy.
+- **Skip behaviour:** the browser suite skips while placeholder keys or missing `E2E_CLERK_USER_*` credentials are present, and prints a clear reason.
+- **CI:** quality checks run on every PR; the E2E job and Postgres service container land in R7.
 
 ## CI/CD
 
