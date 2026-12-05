@@ -270,6 +270,15 @@ Suggested squash message format:
 - Keep dates as ISO strings in client state; format them at the edge.
 - Use the shared Zod project schema for client-side form validation as well as server validation.
 
+### Task board state
+
+- Use `useTaskBoardStore` for client board state; do not duplicate task arrays in component state.
+- Load project tasks with `setTasks()` and reset the store when leaving or switching projects.
+- `moveTask()` is the only status-mutation path: it updates optimistically, rolls back on failure, and records a user-facing error.
+- Disable a task's controls while `pendingTaskIds[taskId]` is true.
+- Use `selectFilteredTasks()` for the visible task list and keep filter values in the store.
+- Keep task dates as ISO strings in client state.
+
 ## 10. Testing
 
 - Unit and component tests: Vitest + React Testing Library.
