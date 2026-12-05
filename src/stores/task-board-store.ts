@@ -20,6 +20,9 @@ export interface TaskBoardState {
   pendingTaskIds: Record<string, true>;
   lastError: string | null;
   setTasks: (tasks: TaskSummary[]) => void;
+  addTask: (task: TaskSummary) => void;
+  replaceTask: (task: TaskSummary) => void;
+  removeTask: (taskId: string) => void;
   setStatusFilter: (status: TaskStatusFilter) => void;
   setPriorityFilter: (priority: TaskPriorityFilter) => void;
   setQuery: (query: string) => void;
@@ -59,6 +62,21 @@ export const useTaskBoardStore = create<TaskBoardState>((set, get) => ({
       pendingTaskIds: {},
       lastError: null,
     }),
+
+  addTask: (task) =>
+    set((state) => ({
+      tasks: [task, ...state.tasks],
+    })),
+
+  replaceTask: (task) =>
+    set((state) => ({
+      tasks: state.tasks.map((item) => (item.id === task.id ? task : item)),
+    })),
+
+  removeTask: (taskId) =>
+    set((state) => ({
+      tasks: state.tasks.filter((item) => item.id !== taskId),
+    })),
 
   setStatusFilter: (status) =>
     set((state) => ({
@@ -140,7 +158,9 @@ export const useTaskBoardStore = create<TaskBoardState>((set, get) => ({
   },
 }));
 
-export function selectFilteredTasks(state: TaskBoardState) {
+export function selectFilteredTasks(
+  state: Pick<TaskBoardState, "tasks" | "filters">,
+) {
   const query = state.filters.query.trim().toLowerCase();
 
   return state.tasks.filter((task) => {
