@@ -4,7 +4,7 @@
 
 A small but modern fullstack project and task board for practising **feature branches, pull-request reviews, CI checks, and manual merges**.
 
-> **Status: Phase 2 — projects API in place.** The Next.js, TypeScript, and Tailwind shell is ready, the local quality gates are wired up, PostgreSQL/Prisma is ready, Clerk protects the app shell, and the projects API is implemented. Dashboard project UI and tasks land in the next waves described in [`docs/workflow.md`](docs/workflow.md).
+> **Status: Phase 2 — projects and tasks APIs in place.** The Next.js, TypeScript, and Tailwind shell is ready, the local quality gates are wired up, PostgreSQL/Prisma is ready, Clerk protects the app shell, and the projects and tasks APIs are implemented. The dashboard UI and task board land in the next waves described in [`docs/workflow.md`](docs/workflow.md).
 
 ## Why this project exists
 
@@ -161,18 +161,26 @@ Do not put secrets in the repository, an issue, a PR description, or chat.
 
 The browser suite skips when placeholder Clerk keys are detected. Add real keys to `.env.local` to run it.
 
-### Projects API
+### API
 
 All endpoints require a Clerk session and scope queries to the current user.
 
-| Method   | Path                | Result                    |
-| -------- | ------------------- | ------------------------- |
-| `GET`    | `/api/projects`     | `200 { data: Project[] }` |
-| `POST`   | `/api/projects`     | `201 { data: Project }`   |
-| `PATCH`  | `/api/projects/:id` | `200 { data: Project }`   |
-| `DELETE` | `/api/projects/:id` | `204`                     |
+| Method   | Path                      | Result                    |
+| -------- | ------------------------- | ------------------------- |
+| `GET`    | `/api/projects`           | `200 { data: Project[] }` |
+| `POST`   | `/api/projects`           | `201 { data: Project }`   |
+| `PATCH`  | `/api/projects/:id`       | `200 { data: Project }`   |
+| `DELETE` | `/api/projects/:id`       | `204`                     |
+| `GET`    | `/api/projects/:id/tasks` | `200 { data: Task[] }`    |
+| `POST`   | `/api/projects/:id/tasks` | `201 { data: Task }`      |
+| `PATCH`  | `/api/tasks/:id`          | `200 { data: Task }`      |
+| `DELETE` | `/api/tasks/:id`          | `204`                     |
 
-Create and update bodies use `{ name, description? }`. `name` is required on create and limited to 80 characters; `description` is optional and limited to 500 characters.
+Project create/update bodies use `{ name, description? }`. `name` is required on create and limited to 80 characters; `description` is optional and limited to 500 characters.
+
+Task create bodies use `{ title, description?, status?, priority?, dueDate? }`. `title` is required and limited to 120 characters; `status` defaults to `TODO`; `priority` defaults to `MEDIUM`. Task updates accept any subset of those fields.
+
+Task lists support `?status=TODO|IN_PROGRESS|DONE`, `?priority=LOW|MEDIUM|HIGH`, and `?q=<search>` across title and description. Status updates are validated against the enum; the MVP allows moving a task in either direction.
 
 Errors use a consistent envelope:
 

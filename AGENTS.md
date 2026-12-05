@@ -257,7 +257,8 @@ Suggested squash message format:
 - Validate JSON bodies with `readJsonBody()` and Zod before touching Prisma.
 - Check the Clerk user and resource ownership inside every Route Handler; do not rely only on the proxy.
 - Next.js 16 route `params` are Promises: `const { id } = await params`.
-- Use the shared project service rather than writing Prisma queries directly in a route.
+- Use the shared project or task service rather than writing Prisma queries directly in a route.
+- Tasks are authorised through the owning project (`project.ownerId`); do not trust a client-supplied `projectId` for ownership.
 - Return `404` for resources the current user cannot see, not `403`, to avoid leaking existence.
 
 ## 10. Testing
