@@ -36,6 +36,23 @@ export function listProjects(ownerId: string) {
   });
 }
 
+export async function getProject(ownerId: string, projectId: string) {
+  const project = await prisma.project.findFirst({
+    where: { id: projectId, ownerId },
+    include: {
+      _count: {
+        select: { tasks: true },
+      },
+    },
+  });
+
+  if (!project) {
+    throw new ProjectNotFoundError();
+  }
+
+  return project;
+}
+
 export async function createProject(
   ownerId: string,
   input: CreateProjectInput,

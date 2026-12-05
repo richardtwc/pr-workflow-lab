@@ -6,6 +6,7 @@ vi.mock("@/lib/db", () => ({
   prisma: {
     project: {
       findMany: vi.fn(),
+      findFirst: vi.fn(),
       create: vi.fn(),
       updateMany: vi.fn(),
       findUniqueOrThrow: vi.fn(),
@@ -19,6 +20,7 @@ import { prisma } from "@/lib/db";
 import {
   createProject,
   deleteProject,
+  getProject,
   listProjects,
   ProjectNameConflictError,
   ProjectNotFoundError,
@@ -47,6 +49,27 @@ describe("listProjects", () => {
       where: { ownerId: "user_1" },
       orderBy: { updatedAt: "desc" },
     });
+  });
+});
+
+describe("getProject", () => {
+  it("scopes the query to the owner and includes the task count", async () => {
+    const detail = { ...project, _count: { tasks: 3 } };
+    vi.mocked(prisma.project.findFirst).mockResolvedValue(detail);
+
+    await expect(getProject("user_1", "project_1")).resolves.toEqual(detail);
+    expect(prisma.project.findFirst).toHaveBeenCalledWith({
+      where: { id: "project_1", ownerId: "user_1" },
+      include: { _count: { select: { tasks: true } } },
+    });
+  });
+
+  it("throws not found when the owner does not match", async () => {
+    vi.mocked(prisma.project.findFirst).mockResolvedValue(null);
+
+    await expect(getProject("user_2", "project_1")).rejects.toBeInstanceOf(
+      ProjectNotFoundError,
+    );
   });
 });
 

@@ -4,7 +4,7 @@
 
 A small but modern fullstack project and task board for practising **feature branches, pull-request reviews, CI checks, and manual merges**.
 
-> **Status: Phase 2 — projects and tasks APIs in place.** The Next.js, TypeScript, and Tailwind shell is ready, the local quality gates are wired up, PostgreSQL/Prisma is ready, Clerk protects the app shell, and the projects and tasks APIs are implemented. The dashboard UI and task board land in the next waves described in [`docs/workflow.md`](docs/workflow.md).
+> **Status: Phase 2 — projects UI and APIs in place.** The Next.js, TypeScript, and Tailwind shell is ready, the local quality gates are wired up, PostgreSQL/Prisma is ready, Clerk protects the app shell, the projects and tasks APIs are implemented, and the project dashboard is live. The task board lands in the next waves described in [`docs/workflow.md`](docs/workflow.md).
 
 ## Why this project exists
 
@@ -160,6 +160,14 @@ Do not put secrets in the repository, an issue, a PR description, or chat.
 - `/sign-in` and `/sign-up` use Clerk's prebuilt components.
 
 The browser suite skips when placeholder Clerk keys are detected. Add real keys to `.env.local` to run it.
+
+### Project UI
+
+- `/dashboard` lists the signed-in user's projects with search/filter, create, rename, and delete flows.
+- `/projects/[id]` is the project shell with description and task count; the interactive board lands in S6.
+- Client mutations use the projects API and optimistic updates with rollback on failure.
+- `ProjectFilter` and `ProjectEmptyState` are shared dashboard components.
+- Project forms validate with the same Zod schema as the API.
 
 ### API
 
