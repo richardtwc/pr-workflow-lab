@@ -4,7 +4,7 @@
 
 A small but modern fullstack project and task board for practising **feature branches, pull-request reviews, CI checks, and manual merges**.
 
-> **Status: Phase 3 — marketing landing in place.** The Next.js, TypeScript, and Tailwind shell is ready, the local quality gates are wired up, PostgreSQL/Prisma is ready, Clerk protects the app shell, the project dashboard and task board are live, and the public landing page is polished. Auth-page polish, Playwright E2E, and the GHCR release pipeline are the remaining waves.
+> **Status: Phase 3 — public and auth UI complete.** The Next.js, TypeScript, and Tailwind shell is ready, the local quality gates are wired up, PostgreSQL/Prisma is ready, Clerk protects the app shell, the project dashboard and task board are live, and the landing and auth pages are polished. Playwright E2E and the GHCR release pipeline are the remaining waves.
 
 ## Why this project exists
 
@@ -157,7 +157,9 @@ Do not put secrets in the repository, an issue, a PR description, or chat.
 - `src/proxy.ts` runs Clerk middleware using the Next.js 16 proxy convention.
 - `/dashboard` and `/projects` are protected by server-side `requireUser()` checks.
 - `getCurrentUser()` upserts the Clerk user into the Prisma `User` table on each authenticated request.
-- `/sign-in` and `/sign-up` use Clerk's prebuilt components.
+- `/sign-in` and `/sign-up` use Clerk's prebuilt components with a shared appearance theme.
+- The auth layout adds a branded split screen, cross-links between sign-in and sign-up, and a `/dashboard` fallback redirect.
+- Auth-page and redirect behaviour is covered by RTL/unit tests.
 
 The browser suite skips when placeholder Clerk keys are detected. Add real keys to `.env.local` to run it.
 

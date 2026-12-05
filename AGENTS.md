@@ -249,6 +249,10 @@ Suggested squash message format:
 - Clerk user records are upserted into Prisma by `clerkId`.
 - Never expose `CLERK_SECRET_KEY` or import `src/lib/env/server.ts` from client code.
 - Use Clerk's `<Show>` component for server-rendered signed-in/signed-out UI. `SignedIn` and `SignedOut` were removed in Clerk Core 3.
+- Auth pages use the shared `src/features/auth/clerk-appearance.ts` theme; do not duplicate Clerk styling per page.
+- Keep a single `sr-only` `h1` on auth pages and let Clerk render its own branded header.
+- Cross-link `/sign-in` and `/sign-up`, and keep the fallback redirect on `/dashboard`.
+- Cover auth-page rendering, cross-links, and `requireUser()` redirect behaviour with tests.
 
 ### API surface
 
