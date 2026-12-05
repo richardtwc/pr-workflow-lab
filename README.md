@@ -4,7 +4,7 @@
 
 A small but modern fullstack project and task board for practising **feature branches, pull-request reviews, CI checks, and manual merges**.
 
-> **Status: Phase 2 — full project and task UI in place.** The Next.js, TypeScript, and Tailwind shell is ready, the local quality gates are wired up, PostgreSQL/Prisma is ready, Clerk protects the app shell, the projects and tasks APIs are implemented, and the dashboard and task board are live. Playwright E2E and the GHCR release pipeline are the remaining waves.
+> **Status: Phase 3 — marketing landing in place.** The Next.js, TypeScript, and Tailwind shell is ready, the local quality gates are wired up, PostgreSQL/Prisma is ready, Clerk protects the app shell, the project dashboard and task board are live, and the public landing page is polished. Auth-page polish, Playwright E2E, and the GHCR release pipeline are the remaining waves.
 
 ## Why this project exists
 
@@ -160,6 +160,13 @@ Do not put secrets in the repository, an issue, a PR description, or chat.
 - `/sign-in` and `/sign-up` use Clerk's prebuilt components.
 
 The browser suite skips when placeholder Clerk keys are detected. Add real keys to `.env.local` to run it.
+
+### Landing page
+
+- `/` is a server-rendered marketing page with a hero, static board preview, stack grid, four-step workflow, and closing CTA.
+- The page uses semantic sections with `aria-labelledby`, a single `h1`, and a decorative preview marked `aria-hidden`.
+- A skip-to-content link is available from the root layout.
+- The landing page is covered by a React Testing Library test.
 
 ### Project UI
 
