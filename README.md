@@ -4,7 +4,7 @@
 
 A small but modern fullstack project and task board for practising **feature branches, pull-request reviews, CI checks, and manual merges**.
 
-> **Status: Phase 1 — scaffold, tooling, and data layer in place.** The Next.js, TypeScript, and Tailwind shell is ready, the local quality gates are wired up, and PostgreSQL/Prisma is ready for auth and feature work. Auth, projects, and tasks land in the next waves described in [`docs/workflow.md`](docs/workflow.md).
+> **Status: Phase 1 — scaffold, tooling, data, and auth foundation in place.** The Next.js, TypeScript, and Tailwind shell is ready, the local quality gates are wired up, PostgreSQL/Prisma is ready, and Clerk protects the app shell. Projects and tasks land in the next waves described in [`docs/workflow.md`](docs/workflow.md).
 
 ## Why this project exists
 
@@ -75,7 +75,7 @@ Browser
 
 ## Getting started
 
-The web scaffold and PostgreSQL/Prisma data layer are in place. Clerk authentication lands in S3. The full local setup below works now; seeding demo data requires a Clerk user id after S3.
+The web scaffold, PostgreSQL/Prisma data layer, and Clerk auth foundation are in place. Add your Clerk development keys to `.env.local`, then use the full local setup below. Seeding demo data requires your Clerk user id.
 
 ### Prerequisites
 
@@ -151,6 +151,16 @@ Copy `.env.example` to `.env.local` and fill in the Clerk values. Never commit `
 
 Do not put secrets in the repository, an issue, a PR description, or chat.
 
+### Authentication
+
+- `ClerkProvider` wraps the root layout.
+- `src/proxy.ts` runs Clerk middleware using the Next.js 16 proxy convention.
+- `/dashboard` and `/projects` are protected by server-side `requireUser()` checks.
+- `getCurrentUser()` upserts the Clerk user into the Prisma `User` table on each authenticated request.
+- `/sign-in` and `/sign-up` use Clerk's prebuilt components.
+
+The browser suite skips when placeholder Clerk keys are detected. Add real keys to `.env.local` to run it.
+
 ## Scripts
 
 | Command                  | Purpose                                              |
@@ -184,7 +194,7 @@ pnpm exec playwright install chromium
 ```
 
 - **Unit/component:** Vitest + React Testing Library. Cover schemas, stores, and important UI states. Run with `pnpm test`.
-- **E2E:** Playwright. Cover the public page, auth redirects, and an authenticated project/task flow using the Clerk test user. Run with `pnpm test:e2e`.
+- **E2E:** Playwright. Cover the public page, auth redirects, and an authenticated project/task flow using the Clerk test user. Run with `pnpm test:e2e`. The suite skips while placeholder Clerk keys are present.
 - **CI:** quality checks run on every PR; E2E runs with a Postgres service container and Clerk secrets.
 
 ## CI/CD
@@ -247,6 +257,7 @@ The detailed 16-PR split is in [`docs/workflow.md`](docs/workflow.md).
 ## Troubleshooting
 
 - **Clerk redirects to the wrong page:** check the `NEXT_PUBLIC_CLERK_*` URLs in `.env.local`.
+- **Clerk returns 400 on every route:** replace the placeholder Clerk keys in `.env.local` with real development keys.
 - **Prisma cannot connect:** make sure `docker compose up -d db` is running and `DATABASE_URL` uses host port `5433` (or the port you mapped). Run `pnpm db:migrate` after changing the schema.
 - **Playwright cannot sign in:** confirm the test user exists and `E2E_CLERK_USER_EMAIL` / `E2E_CLERK_USER_PASSWORD` are set.
 - **CI fails on a missing secret:** add the repository secret in GitHub Settings → Secrets and variables → Actions.

@@ -1,3 +1,4 @@
+import { Show, UserButton } from "@clerk/nextjs";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -66,18 +67,33 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link
-            href="/sign-in"
-            className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}
-          >
-            <LogIn aria-hidden="true" />
-            <span className="hidden sm:inline">Sign in</span>
-          </Link>
-          <Link href="/sign-up" className={cn(buttonVariants({ size: "sm" }))}>
-            <span className="hidden sm:inline">Get started</span>
-            <ArrowRight aria-hidden="true" className="sm:hidden" />
-            <span className="sm:hidden">Start</span>
-          </Link>
+          <Show when="signed-out">
+            <Link
+              href="/sign-in"
+              className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}
+            >
+              <LogIn aria-hidden="true" />
+              <span className="hidden sm:inline">Sign in</span>
+            </Link>
+            <Link
+              href="/sign-up"
+              className={cn(buttonVariants({ size: "sm" }))}
+            >
+              <span className="hidden sm:inline">Get started</span>
+              <ArrowRight aria-hidden="true" className="sm:hidden" />
+              <span className="sm:hidden">Start</span>
+            </Link>
+          </Show>
+          <Show when="signed-in">
+            <Link
+              href="/dashboard"
+              className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}
+            >
+              <LayoutDashboard aria-hidden="true" />
+              <span className="hidden sm:inline">Dashboard</span>
+            </Link>
+            <UserButton />
+          </Show>
         </div>
       </div>
     </header>

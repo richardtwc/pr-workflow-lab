@@ -241,6 +241,15 @@ Suggested squash message format:
 - Use `pnpm db:migrate` locally and `pnpm db:migrate:deploy` in CI or a deployed environment.
 - Do not use `prisma db push` for shared or production databases.
 
+### Authentication
+
+- `ClerkProvider` wraps the root layout; `src/proxy.ts` runs Clerk middleware using the Next.js 16 proxy convention.
+- Use `requireUser()` for protected pages and `getCurrentUser()` for server logic that can handle an anonymous request.
+- Check auth and ownership again inside Route Handlers and Server Functions; do not rely only on path matching in the proxy.
+- Clerk user records are upserted into Prisma by `clerkId`.
+- Never expose `CLERK_SECRET_KEY` or import `src/lib/env/server.ts` from client code.
+- Use Clerk's `<Show>` component for server-rendered signed-in/signed-out UI. `SignedIn` and `SignedOut` were removed in Clerk Core 3.
+
 ## 10. Testing
 
 - Unit and component tests: Vitest + React Testing Library.

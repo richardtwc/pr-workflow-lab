@@ -26,6 +26,7 @@ Expected identities:
 pnpm install
 pnpm exec playwright install chromium
 cp .env.example .env.local
+# Fill in real Clerk development keys in .env.local.
 docker compose up -d db
 pnpm db:migrate
 pnpm db:seed
