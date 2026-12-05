@@ -1,5 +1,12 @@
 import { expect, test } from "@playwright/test";
 
+import { hasRealClerkConfig } from "./clerk-config";
+
+test.skip(
+  !hasRealClerkConfig,
+  "Set real Clerk keys in .env.local to run the browser suite.",
+);
+
 test("renders the landing shell and primary navigation", async ({ page }) => {
   const response = await page.goto("/");
 

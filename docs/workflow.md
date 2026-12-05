@@ -72,7 +72,7 @@ Every `R*` PR is authored by `richardtwc` and reviewed by `sjtwc`.
 | 1    | R2  | richardtwc | `chore/tooling-tests`   | ESLint, Prettier, Vitest/RTL, Playwright config, scripts, smoke tests    | R1         |
 | 1    | R3  | richardtwc | `chore/ci-quality`      | CI quality workflow, pnpm caching, env placeholders                      | R2         |
 | 1    | S2  | sjtwc      | `feat/data-prisma`      | Prisma schema/migration, Docker Postgres, seed, DB scripts               | R1         |
-| 1    | S3  | sjtwc      | `feat/auth-clerk`       | Clerk provider/middleware, env validation, auth helpers, user sync       | S2         |
+| 1    | S3  | sjtwc      | `feat/auth-clerk`       | Clerk provider/proxy, env validation, auth helpers, user sync            | S2         |
 | 2    | R4  | richardtwc | `feat/projects-data`    | Project Zod schemas, Prisma service, API routes, unit tests              | S3         |
 | 2    | S4  | sjtwc      | `feat/tasks-data`       | Task Zod schemas, Prisma service, API routes, unit tests                 | S3         |
 | 2    | R5  | richardtwc | `feat/projects-ui`      | Dashboard project CRUD, detail shell, RTL tests — **paired with sjtwc**  | R4         |

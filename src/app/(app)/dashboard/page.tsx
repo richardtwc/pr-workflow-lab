@@ -12,6 +12,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
+import { requireUser } from "@/lib/auth";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -19,17 +20,24 @@ export const metadata: Metadata = {
   title: "Dashboard",
 };
 
-export default function DashboardPage() {
+export const dynamic = "force-dynamic";
+
+export default async function DashboardPage() {
+  const user = await requireUser();
+
   return (
     <div className="space-y-8">
       <header className="space-y-3">
-        <Badge variant="outline">Auth and project data land in S3 / R5</Badge>
+        <Badge variant="success">Signed in</Badge>
         <div className="space-y-2">
           <h1 className="text-3xl font-semibold tracking-tight">Dashboard</h1>
           <p className="max-w-2xl text-sm text-muted-foreground">
-            This protected shell is ready for Clerk session checks and the first
-            Prisma-backed project query. The project list, create flow, and
-            project detail shell arrive in R5.
+            Clerk session active for{" "}
+            <span className="font-medium text-foreground">
+              {user.name ?? user.email}
+            </span>
+            . Your Prisma user record is synced on each request. Project data
+            arrives in R5.
           </p>
         </div>
       </header>
